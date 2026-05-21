@@ -29,4 +29,5 @@ Thumbs.db
 
 # Secrets
 .env
-*.env
+*.env"models/*.pkl" 
+"data/*.csv" 
