@@ -2,14 +2,22 @@ import streamlit as st
 import sys
 import os
 
-sys.path.append(os.path.join(os.path.dirname(__file__), '..', 'src'))
+# =========================
+# PATH SETUP
+# =========================
+
+# Get absolute path of the repo root (one level up from app/)
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# Add src/ to path so predict.py can be imported
+sys.path.append(os.path.join(BASE_DIR, 'src'))
 
 from predict import load_model, predict
 
 
-
+# =========================
 # PAGE CONFIG
-
+# =========================
 
 st.set_page_config(
     page_title="Hotel Cancellation Predictor",
@@ -18,30 +26,30 @@ st.set_page_config(
 )
 
 
-
+# =========================
 # LOAD MODEL (cached)
-
+# =========================
 
 @st.cache_resource
 def get_model():
-    return load_model('models/model.pkl')
+    model_path = os.path.join(BASE_DIR, 'models', 'model.pkl')
+    return load_model(model_path)
 
 model = get_model()
 
 
+# =========================
 # TITLE
-
+# =========================
 
 st.title("🏨 Hotel Booking Cancellation Prediction")
-
 st.write("Predict whether a booking will be cancelled based on booking details.")
-
 st.divider()
 
 
-
+# =========================
 # USER INPUTS
-
+# =========================
 
 col1, col2 = st.columns(2)
 
@@ -88,8 +96,9 @@ with col2:
     )
 
 
+# =========================
 # PREDICTION
-
+# =========================
 
 st.divider()
 
